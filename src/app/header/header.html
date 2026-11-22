@@ -1,0 +1,10 @@
+<h1>{{ title }}</h1>
+
+<button (click)="rename()">Renommer</button>
+<button (click)="toggleDelete()">Autoriser / interdire la suppression</button>
+
+@if (canDelete) {
+  <p>Suppression autorisée</p>
+} @else {
+  <p>Suppression interdite</p>
+}

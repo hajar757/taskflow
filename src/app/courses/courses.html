@@ -1,0 +1,31 @@
+<h2>Tâches</h2>
+<p>{{ count() }} tâche(s)</p>
+<button (click)="addOnClick()">Ajouter une tâche</button>
+<button (click)="clear()">Vider les tâches</button>
+<button (click)="addWithPush()">Ajouter avec push</button>
+<ul>
+  @for (task of tasks(); track task.id) {
+    <li>{{ task.title }}</li>
+  }
+</ul>
+<hr>
+
+<h2>Liste : </h2>
+<h3>ajout :</h3>
+<input [value]="newArticle()"
+       (input)="newArticle.set($any($event.target).value)"
+       (keyup.enter)="addArticle()" />
+
+<p> articles restants : {{ availableArticles().length }} </p>
+@if (emptyStock()) {
+  <p> plus d'articles disponibles </p>
+}
+{{ articles().length }} articles au total
+<ul>
+  @for (article of articles(); track article.id) {
+    <li>
+      {{ article.title }}
+      <button (click)="deleteArticle(article.id)">Supprimer</button>
+    </li>
+  }
+</ul>

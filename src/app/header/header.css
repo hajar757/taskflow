@@ -1,0 +1,9 @@
+h1 {
+  color: #31765f;
+}
+
+button {
+  margin-right: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}

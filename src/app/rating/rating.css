@@ -1,0 +1,27 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+button {
+  border: none;
+  background: none;
+  font-size: 30px;
+  color: #ccc;
+  cursor: pointer;
+}
+
+button.active {
+  color: orange;
+}
+
+button:hover {
+  transform: scale(1.2);
+}
+
+span {
+  font-size: 18px;
+  font-weight: bold;
+}

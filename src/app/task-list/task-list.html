@@ -1,0 +1,37 @@
+<div class="task-container">
+
+  <h2>Ma liste de tâches</h2>
+
+  @if (tasks.length === 0) {
+
+    <p class="empty">
+      Aucune tâche pour l'instant
+    </p>
+
+  } @else {
+
+    <ul>
+      @for (task of tasks; track task.id) {
+
+        <li>
+          {{ task.title }}
+        </li>
+
+      }
+    </ul>
+
+  }
+
+  <div class="buttons">
+
+    <button (click)="addTask()">
+      Ajouter une tâche
+    </button>
+
+    <button (click)="clearTasks()">
+      Vider la liste
+    </button>
+
+  </div>
+
+</div>

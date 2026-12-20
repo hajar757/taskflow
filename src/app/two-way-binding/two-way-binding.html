@@ -1,0 +1,62 @@
+<h2>Two-Way Binding : [( )]</h2>
+
+<hr>
+
+<h3>1. Avec model()</h3>
+
+<app-text-field
+  label="Nom"
+  placeholder="Entrer votre nom"
+  [(value)]="name"
+/>
+
+<app-text-field
+  label="Email"
+  type="email"
+  placeholder="Entrer votre email"
+  [(value)]="email"
+/>
+
+<h3>Résultat en temps réel</h3>
+
+<p>Nom : {{ name() }}</p>
+<p>Email : {{ email() }}</p>
+
+<hr>
+
+<h3>2. Avec ngModel</h3>
+
+<input
+  type="text"
+  name="city"
+  [(ngModel)]="city"
+  placeholder="Votre ville"
+/>
+
+<p>Ville : {{ city }}</p>
+
+<hr>
+
+<h3>3. Avec signal et ngModel</h3>
+
+<input
+  type="text"
+  name="query"
+  [ngModel]="query()"
+  (ngModelChange)="query.set($event)"
+  placeholder="Recherche..."
+/>
+
+<p>Recherche : {{ query() }}</p>
+
+<hr>
+
+<h3>4. Communication Parent - Enfant avec model()</h3>
+
+<p>Donnez une note :</p>
+
+<app-rating [(value)]="note" />
+
+<h3>Résultat dans le parent :</h3>
+
+<p>Note sélectionnée : {{ note() }} / 5</p>

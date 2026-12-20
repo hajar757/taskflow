@@ -1,0 +1,10 @@
+<div class="field">
+  <label>{{ label() }}</label>
+
+  <input
+    [type]="type()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    (input)="value.set($any($event.target).value)"
+  />
+</div>

@@ -1,0 +1,13 @@
+<div class="rating">
+
+  <button
+    *ngFor="let n of [1, 2, 3, 4, 5]"
+    type="button"
+    [class.active]="n <= value()"
+    (click)="select(n)">
+    ★
+  </button>
+
+  <span>{{ value() }} / 5</span>
+
+</div>

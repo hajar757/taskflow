@@ -1,13 +1,15 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import { Header } from './header/header';
+import { Component, inject } from '@angular/core';
+import { Catalogue } from './catalogue/catalogue';
+import { TwoWayBinding } from './two-way-binding/two-way-binding';
+import { CartService } from './services/cart';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, Header],
+  standalone: true,
+  imports: [Catalogue, TwoWayBinding],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
 export class App {
-  protected readonly title = signal('taskflow');
+  cartService = inject(CartService);
 }

@@ -1,0 +1,59 @@
+<div class="shop">
+
+  <h1>Mon catalogue de produits</h1>
+
+  <div class="products">
+
+    @for (product of products; track product.id) {
+
+      <app-product-card
+        [product]="product"
+        (addToCart)="addProduct($event)"
+      />
+
+    }
+
+  </div>
+
+  <div class="cart">
+
+    <h2>Mon panier</h2>
+
+    <p>
+      Nombre de produits :
+      {{ cartService.count() }}
+    </p>
+
+    <p class="total">
+      Total : {{ cartService.total() }} DH
+    </p>
+
+    @if (cartService.products().length === 0) {
+
+      <p>Votre panier est vide.</p>
+
+    } @else {
+
+      @for (product of cartService.products(); track $index) {
+
+        <div class="cart-item">
+
+          <span>{{ product.name }} - {{ product.price }} DH</span>
+
+          <button (click)="removeProduct(product.id)">
+            Supprimer
+          </button>
+
+        </div>
+
+      }
+
+      <button (click)="clearCart()">
+        Vider le panier
+      </button>
+
+    }
+
+  </div>
+
+</div>

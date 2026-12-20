@@ -1,3 +1,62 @@
-<router-outlet></router-outlet>
-<app-header />
-<router-outlet />
+<div class="layout">
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <div class="logo">
+      <h1>MyShop</h1>
+    </div>
+
+    <div class="cart-header">
+
+      <span>🛒 Mon panier</span>
+
+      <span class="count">
+        {{ cartService.count() }} produits
+      </span>
+
+      <span class="total">
+        {{ cartService.total() }} DH
+      </span>
+
+    </div>
+
+  </header>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="content">
+
+    <!-- ASIDE -->
+    <aside class="sidebar">
+
+      <h2>Catégories</h2>
+
+      <ul>
+        <li>Tous les produits</li>
+        <li>Informatique</li>
+        <li>Accessoires</li>
+        <li>Audio</li>
+        <li>Téléphones</li>
+      </ul>
+
+    </aside>
+
+    <!-- CATALOGUE -->
+    <main class="main-content">
+
+      <app-catalogue></app-catalogue>
+
+    </main>
+
+  </div>
+
+</div>
+
+<!-- EXERCICE TWO-WAY BINDING -->
+<hr>
+
+<section class="binding-section">
+
+  <app-two-way-binding></app-two-way-binding>
+
+</section>

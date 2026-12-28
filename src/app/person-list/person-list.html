@@ -1,0 +1,6 @@
+@for (p of persons(); track $index) {
+  <app-person>
+    <h3 class="p-name">{{ p.name }}</h3>
+    <p>Age: {{ p.age }}</p>
+  </app-person>
+}
